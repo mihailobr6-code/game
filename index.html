@@ -3,172 +3,855 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Игра: Код доступа</title>
+<title>qwertyuiop[]</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
   body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #1e1b4b, #312e81, #4c1d95);
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    color: #e0e7ff;
+    align-items: center;
+    color: #fff;
     padding: 20px;
   }
-  .card {
-    background: rgba(255,255,255,0.07);
-    backdrop-filter: blur(12px);
+  .container {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
     border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 24px;
-    padding: 40px 32px;
-    max-width: 420px;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 640px;
     width: 100%;
-    text-align: center;
     box-shadow: 0 20px 60px rgba(0,0,0,0.5);
   }
-  h1 { font-size: 1.6rem; margin-bottom: 8px; }
-  .subtitle { font-size: 0.9rem; opacity: 0.7; margin-bottom: 28px; }
-  input[type="text"] {
+  h1 { text-align: center; margin-bottom: 25px; font-size: 2.2em; background: linear-gradient(90deg,#ff6b6b,#feca57,#48dbfb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  h2 { text-align: center; margin-bottom: 20px; color: #48dbfb; }
+  .btn {
+    display: block;
     width: 100%;
-    padding: 16px;
-    font-size: 1.8rem;
-    letter-spacing: 12px;
-    text-align: center;
-    border-radius: 14px;
+    padding: 15px;
+    margin: 10px 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(102,126,234,0.4); }
+  .btn:active { transform: translateY(0); }
+  .btn.danger { background: linear-gradient(135deg, #eb3349, #f45c43); }
+  .btn.success { background: linear-gradient(135deg, #11998e, #38ef7d); }
+  .btn.gray { background: linear-gradient(135deg, #555, #333); }
+  .btn.small { padding: 8px; font-size: 0.9em; margin-top: 10px; }
+  .input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
     border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
     background: rgba(0,0,0,0.3);
     color: #fff;
+    font-size: 1.05em;
     outline: none;
-    transition: border-color 0.2s;
+    text-align: center;
+    letter-spacing: 2px;
   }
-  input[type="text"]:focus { border-color: #a78bfa; }
-  button {
-    margin-top: 20px;
-    width: 100%;
-    padding: 16px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    border: none;
-    border-radius: 14px;
-    background: linear-gradient(90deg, #8b5cf6, #6366f1);
-    color: #fff;
+  .input:focus { border-color: #48dbfb; }
+  .msg { text-align: center; padding: 12px; border-radius: 10px; margin: 10px 0; font-weight: 600; }
+  .msg.ok { background: rgba(56,239,125,0.2); color: #38ef7d; }
+  .msg.err { background: rgba(235,51,73,0.2); color: #ff6b6b; }
+  .msg.info { background: rgba(72,219,251,0.2); color: #48dbfb; }
+  .code-box {
+    background: rgba(0,0,0,0.4);
+    border: 2px dashed #feca57;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin: 15px 0;
+    font-size: 1.8em;
+    letter-spacing: 5px;
+    color: #feca57;
+    font-weight: bold;
+  }
+  .counter { text-align: center; font-size: 2.5em; margin: 20px 0; color: #feca57; }
+  .hidden { display: none !important; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .user-info { font-size: 0.9em; color: #aaa; }
+  .wallet {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #feca57;
+  }
+  .riddle-text { font-size: 1.2em; text-align: center; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 12px; margin: 15px 0; min-height: 80px; }
+  .big-clicker {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    margin: 20px auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4em;
+    background: radial-gradient(circle, #ff6b6b, #ee5a6f);
     cursor: pointer;
-    transition: transform 0.15s, opacity 0.2s;
+    user-select: none;
+    transition: transform 0.1s;
+    box-shadow: 0 0 40px rgba(255,107,107,0.5);
   }
-  button:hover { transform: translateY(-2px); }
-  button:active { transform: translateY(0); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-  .msg { margin-top: 18px; min-height: 24px; font-size: 0.95rem; }
-  .msg.error { color: #fca5a5; }
-  .msg.ok { color: #86efac; }
-  .attempts { margin-top: 10px; font-size: 0.85rem; opacity: 0.6; }
-  .hidden { display: none; }
-  .final { animation: pop 0.5s ease; }
-  @keyframes pop {
-    0% { transform: scale(0.8); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+  .big-clicker:active { transform: scale(0.92); }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .shop-item {
+    padding: 15px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    text-align: center;
   }
-  .final h2 { font-size: 1.8rem; margin-bottom: 16px; color: #86efac; }
-  .final p { font-size: 1rem; line-height: 1.6; margin-bottom: 12px; }
-  .emoji { font-size: 2.5rem; margin-bottom: 12px; }
-  .reset {
-    margin-top: 24px;
-    background: rgba(255,255,255,0.1);
-    font-size: 0.9rem;
-    padding: 12px;
+  .shop-item .price { color: #feca57; font-weight: bold; margin: 8px 0; }
+  .shop-item button { padding: 8px; width: 100%; margin-top: 8px; }
+  .coin-float {
+    position: fixed;
+    font-size: 1.5em;
+    pointer-events: none;
+    animation: floatUp 1s ease-out forwards;
+    z-index: 999;
+    color: #feca57;
+    font-weight: bold;
+  }
+  @keyframes floatUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-60px); }
   }
 </style>
 </head>
 <body>
+<div class="container" id="app">
 
-<div class="card" id="game">
-  <h1>🔐 Код доступа</h1>
-  <p class="subtitle">Введи секретный код, чтобы открыть послание</p>
+  <!-- ===== СТАРТ ===== -->
+  <div id="screen-start">
+    <h1>qwertyuiop[]</h1>
+    <p style="text-align:center;color:#aaa;margin-bottom:20px;">Войди или создай аккаунт:</p>
+    <button class="btn success" onclick="showCreateAccount()">✨ Создать аккаунт</button>
+    <button class="btn gray" onclick="showLoginAccount()">🔑 Продолжить аккаунт</button>
+    <button class="btn danger" onclick="showDeleteAccount()">🗑️ Удалить аккаунт</button>
+  </div>
 
-  <input type="text" id="codeInput" maxlength="5" placeholder="•••••" inputmode="numeric" autocomplete="off">
-  <button id="checkBtn">Проверить</button>
+  <!-- ===== СОЗДАНИЕ ===== -->
+  <div id="screen-create" class="hidden">
+    <h2>✨ Создать аккаунт</h2>
+    <input class="input" id="create-nick" placeholder="Введи ник" maxlength="20">
+    <button class="btn success" onclick="createAccount()">Создать</button>
+    <div id="create-result"></div>
+    <button class="btn gray small" onclick="showScreen('start')">← Назад</button>
+  </div>
 
-  <div class="msg" id="message"></div>
-  <div class="attempts" id="attempts">Попыток осталось: 3</div>
-</div>
+  <!-- ===== ВХОД ===== -->
+  <div id="screen-login" class="hidden">
+    <h2>🔑 Продолжить аккаунт</h2>
+    <input class="input" id="login-code" placeholder="Введи код аккаунта" maxlength="10">
+    <button class="btn success" onclick="loginAccount()">Войти</button>
+    <div id="login-result"></div>
+    <button class="btn gray small" onclick="showScreen('start')">← Назад</button>
+  </div>
 
-<div class="card hidden final" id="finalScreen">
-  <div class="emoji">🎉</div>
-  <h2>Код верный!</h2>
-  <p><strong>Брюсик</strong>, если ты это читаешь — мы были самые хорошие друзья.</p>
-  <p>Да, иногда ссорились, но мирились. Я умею создавать игры, и без этого не написал бы это.</p>
-  <p>Извини, но сейчас мы не сможем поиграть — но я очень хочу, чтобы мы были друзьями на всю жизнь.</p>
-  <p>Сможем поиграть завтра или в 20:00. Желаю тебе хорошего настроения! (:</p>
-  <p>Это всё из-за больницы. Приятного дня! (:</p>
-  <button class="reset" id="resetBtn">Играть снова</button>
+  <!-- ===== УДАЛЕНИЕ ===== -->
+  <div id="screen-delete" class="hidden">
+    <h2>🗑️ Удалить аккаунт</h2>
+    <input class="input" id="delete-code" placeholder="Введи код аккаунта" maxlength="10">
+    <button class="btn danger" onclick="deleteAccount()">Удалить</button>
+    <div id="delete-result"></div>
+    <button class="btn gray small" onclick="showScreen('start')">← Назад</button>
+  </div>
+
+  <!-- ===== МЕНЮ ===== -->
+  <div id="screen-menu" class="hidden">
+    <div class="topbar">
+      <div class="user-info" id="user-label"></div>
+      <button class="btn gray small" style="width:auto;margin:0;" onclick="logout()">Выйти</button>
+    </div>
+    <div class="wallet" id="wallet-menu"></div>
+    <h2>🎯 Выбери игру</h2>
+    <button class="btn" onclick="showScreen('game-number')">🔢 Угадай число</button>
+    <button class="btn" onclick="startRiddles()">🧩 Загадки</button>
+    <button class="btn" onclick="showScreen('game-clicker')">👆 Кликер</button>
+    <button class="btn success" onclick="showShop()">🛒 Магазин</button>
+  </div>
+
+  <!-- ===== УГАДАЙ ЧИСЛО ===== -->
+  <div id="screen-game-number" class="hidden">
+    <div class="topbar"><div class="user-info" id="user-label-num"></div></div>
+    <div class="wallet" id="wallet-number"></div>
+    <h2>🔢 Угадай число</h2>
+    <p style="text-align:center;color:#aaa;margin-bottom:15px;">Я загадал число от 1 до 100. За победу — 🪙 монетки!</p>
+    <input class="input" id="guess-input" type="number" placeholder="Введи число" min="1" max="100">
+    <button class="btn" onclick="checkGuess()">Проверить</button>
+    <button class="btn gray small" onclick="newNumberGame()">🔄 Новая игра</button>
+    <div id="guess-result"></div>
+    <button class="btn gray small" onclick="showScreen('menu')">← В меню</button>
+  </div>
+
+  <!-- ===== ЗАГАДКИ ===== -->
+  <div id="screen-game-riddles" class="hidden">
+    <div class="topbar"><div class="user-info" id="user-label-riddle"></div></div>
+    <div class="wallet" id="wallet-riddle"></div>
+    <h2>🧩 Загадки</h2>
+    <p style="text-align:center;color:#aaa;font-size:0.9em;" id="riddle-progress"></p>
+    <div class="riddle-text" id="riddle-text">Загрузка...</div>
+    <input class="input" id="riddle-answer" placeholder="Твой ответ">
+    <button class="btn" onclick="checkRiddle()">Ответить</button>
+    <div id="riddle-result"></div>
+    <button class="btn gray small" onclick="showScreen('menu')">← В меню</button>
+  </div>
+
+  <!-- ===== КЛИКЕР ===== -->
+  <div id="screen-game-clicker" class="hidden">
+    <div class="topbar"><div class="user-info" id="user-label-clicker"></div></div>
+    <div class="wallet" id="wallet-clicker"></div>
+    <h2>👆 Кликер</h2>
+    <p style="text-align:center;color:#aaa;font-size:0.9em;">Каждые 10 кликов — 🪙 1 монетка</p>
+    <div class="counter" id="clicker-score">0</div>
+    <div class="big-clicker" id="clicker-btn">👆</div>
+    <button class="btn gray small" onclick="resetClicker()">🔄 Сбросить</button>
+    <button class="btn gray small" onclick="showScreen('menu')">← В меню</button>
+  </div>
+
+  <!-- ===== МАГАЗИН ===== -->
+  <div id="screen-shop" class="hidden">
+    <div class="topbar"><div class="user-info" id="user-label-shop"></div></div>
+    <div class="wallet" id="wallet-shop"></div>
+    <h2>🛒 Магазин</h2>
+    <p style="text-align:center;color:#aaa;font-size:0.9em;margin-bottom:15px;">Трать 🪙 монетки на покупки</p>
+    <div class="shop-grid" id="shop-grid"></div>
+    <div id="shop-result"></div>
+    <button class="btn gray small" onclick="showScreen('menu')">← В меню</button>
+  </div>
+
 </div>
 
 <script>
-  const SECRET = "87954";
-  let attemptsLeft = 3;
+/* ============================================================
+   ВАЛЮТА — МОНЕТКИ 🪙
+   ============================================================ */
+const CURRENCY = { name: 'Монетки', icon: '🪙', key: 'coins' };
 
-  const gameScreen = document.getElementById("game");
-  const finalScreen = document.getElementById("finalScreen");
-  const input = document.getElementById("codeInput");
-  const checkBtn = document.getElementById("checkBtn");
-  const message = document.getElementById("message");
-  const attemptsEl = document.getElementById("attempts");
+/* ============================================================
+   ХРАНИЛИЩЕ АККАУНТОВ
+   ============================================================ */
+const STORAGE_KEY = 'qwertyuiop_accounts';
+const CODES_USED_KEY = 'qwertyuiop_codes_used';
 
-  function checkCode() {
-    const value = input.value.trim();
+function getAccounts() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+function saveAccounts(acc) { localStorage.setItem(STORAGE_KEY, JSON.stringify(acc)); }
 
-    if (!/^\d{5}$/.test(value)) {
-      message.textContent = "Введи ровно 5 цифр";
-      message.className = "msg error";
-      return;
+function generateAllCodes() {
+  const codes = new Set();
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  while (codes.size < 100) {
+    let code = '';
+    for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    codes.add(code);
+  }
+  return Array.from(codes);
+}
+
+let ALL_CODES = generateAllCodes();
+let codePool = [];
+let usedCodes = new Set();
+
+function initCodePool() {
+  usedCodes = new Set(JSON.parse(localStorage.getItem(CODES_USED_KEY) || '[]'));
+  codePool = ALL_CODES.filter(c => !usedCodes.has(c));
+  if (codePool.length === 0) {
+    const accounts = getAccounts();
+    const firstAccount = Object.values(accounts)[0];
+    const firstCode = firstAccount ? firstAccount.code : null;
+    let newFirst;
+    do { newFirst = ALL_CODES[Math.floor(Math.random() * ALL_CODES.length)]; }
+    while (newFirst === firstCode && ALL_CODES.length > 1);
+    codePool = ALL_CODES.filter(c => c !== newFirst);
+    for (let i = codePool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [codePool[i], codePool[j]] = [codePool[j], codePool[i]];
     }
+    codePool.unshift(newFirst);
+    usedCodes = new Set();
+  }
+  for (let i = codePool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [codePool[i], codePool[j]] = [codePool[j], codePool[i]];
+  }
+}
 
-    if (value === SECRET) {
-      message.textContent = "";
-      gameScreen.classList.add("hidden");
-      finalScreen.classList.remove("hidden");
+function getNextCode() {
+  if (codePool.length === 0) initCodePool();
+  const code = codePool.pop();
+  usedCodes.add(code);
+  localStorage.setItem(CODES_USED_KEY, JSON.stringify([...usedCodes]));
+  return code;
+}
+
+/* ============================================================
+   СЕССИЯ
+   ============================================================ */
+let currentUser = null; // {nick, code, coins, boosts, purchases}
+
+function showScreen(name) {
+  ['start','create','login','delete','menu','game-number','game-riddles','game-clicker','shop']
+    .forEach(s => document.getElementById('screen-' + s).classList.add('hidden'));
+  document.getElementById('screen-' + name).classList.remove('hidden');
+  updateAllUI();
+}
+
+function userText() {
+  if (!currentUser) return '';
+  return `👤 ${currentUser.nick} | Код: ${currentUser.code}`;
+}
+
+function walletHTML() {
+  if (!currentUser) return '';
+  const boosts = currentUser.boosts || {};
+  let extra = '';
+  if (boosts.doubleClickerUntil && Date.now() < boosts.doubleClickerUntil) {
+    const left = Math.ceil((boosts.doubleClickerUntil - Date.now()) / 1000);
+    extra += ` <span style="font-size:0.6em;color:#38ef7d;">×2 кликер (${left}с)</span>`;
+  }
+  return `${CURRENCY.icon} ${currentUser.coins || 0} ${CURRENCY.name}${extra}`;
+}
+
+function updateAllUI() {
+  document.getElementById('user-label').textContent = userText();
+  ['user-label-num','user-label-riddle','user-label-clicker','user-label-shop'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = userText();
+  });
+  ['wallet-menu','wallet-number','wallet-riddle','wallet-clicker','wallet-shop'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = walletHTML();
+  });
+}
+
+function updateUserLabel() { updateAllUI(); }
+
+/* ============================================================
+   МОНЕТКИ
+   ============================================================ */
+function addCoins(amount) {
+  if (!currentUser) return;
+  currentUser.coins = (currentUser.coins || 0) + amount;
+  saveCurrentAccount();
+  updateAllUI();
+  floatCoin(amount);
+}
+
+function saveCurrentAccount() {
+  if (!currentUser) return;
+  const accounts = getAccounts();
+  if (accounts[currentUser.code]) {
+    accounts[currentUser.code].coins = currentUser.coins;
+    accounts[currentUser.code].boosts = currentUser.boosts || {};
+    accounts[currentUser.code].purchases = currentUser.purchases || {};
+    saveAccounts(accounts);
+  }
+}
+
+function floatCoin(amount) {
+  const el = document.createElement('div');
+  el.className = 'coin-float';
+  el.textContent = `+${amount} ${CURRENCY.icon}`;
+  el.style.left = (window.innerWidth / 2 - 20) + 'px';
+  el.style.top = (window.innerHeight / 2) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+/* ============================================================
+   ВЫХОД
+   ============================================================ */
+function logout() {
+  currentUser = null;
+  showScreen('start');
+}
+
+/* ============================================================
+   СОЗДАНИЕ АККАУНТА
+   ============================================================ */
+function showCreateAccount() {
+  document.getElementById('create-nick').value = '';
+  document.getElementById('create-result').innerHTML = '';
+  showScreen('create');
+}
+
+function createAccount() {
+  const nick = document.getElementById('create-nick').value.trim();
+  const res = document.getElementById('create-result');
+  if (nick.length < 2) {
+    res.innerHTML = '<div class="msg err">Ник должен быть минимум 2 символа</div>';
+    return;
+  }
+  const accounts = getAccounts();
+  for (const code in accounts) {
+    if (accounts[code].nick.toLowerCase() === nick.toLowerCase()) {
+      res.innerHTML = '<div class="msg err">Этот ник уже занят</div>';
       return;
-    }
-
-    attemptsLeft--;
-    attemptsEl.textContent = "Попыток осталось: " + attemptsLeft;
-
-    if (attemptsLeft <= 0) {
-      message.textContent = "Попытки закончились. Попробуй перезапустить игру.";
-      message.className = "msg error";
-      checkBtn.disabled = true;
-      input.disabled = true;
-    } else {
-      message.textContent = "Неверный код. Попробуй ещё раз.";
-      message.className = "msg error";
-      input.value = "";
-      input.focus();
     }
   }
+  initCodePool();
+  const code = getNextCode();
+  const coins = 10;
+  accounts[code] = { nick, code, created: Date.now(), coins, boosts: {}, purchases: {} };
+  saveAccounts(accounts);
+  currentUser = { nick, code, coins, boosts: {}, purchases: {} };
+  updateUserLabel();
+  res.innerHTML = `
+    <div class="msg ok">✅ Аккаунт создан! Бонус: 🪙 10 монеток</div>
+    <p style="text-align:center;color:#aaa;font-size:0.9em;">Сохрани код — по нему войдёшь:</p>
+    <div class="code-box">${code}</div>
+    <button class="btn" onclick="copyCode('${code}')">📋 Скопировать код</button>
+    <button class="btn success" onclick="showScreen('menu')">▶️ Продолжить</button>
+  `;
+}
 
-  checkBtn.addEventListener("click", checkCode);
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") checkCode();
-  });
-  input.addEventListener("input", () => {
-    input.value = input.value.replace(/\D/g, "");
-  });
+function copyCode(code) {
+  navigator.clipboard.writeText(code)
+    .then(() => alert('Код скопирован: ' + code))
+    .catch(() => prompt('Скопируй код вручную:', code));
+}
 
-  document.getElementById("resetBtn").addEventListener("click", () => {
-    attemptsLeft = 3;
-    input.value = "";
-    input.disabled = false;
-    checkBtn.disabled = false;
-    message.textContent = "";
-    message.className = "msg";
-    attemptsEl.textContent = "Попыток осталось: 3";
-    finalScreen.classList.add("hidden");
-    gameScreen.classList.remove("hidden");
-    input.focus();
-  });
+/* ============================================================
+   ВХОД
+   ============================================================ */
+function showLoginAccount() {
+  document.getElementById('login-code').value = '';
+  document.getElementById('login-result').innerHTML = '';
+  showScreen('login');
+}
 
-  input.focus();
+function loginAccount() {
+  const code = document.getElementById('login-code').value.trim().toUpperCase();
+  const res = document.getElementById('login-result');
+  const accounts = getAccounts();
+  if (!accounts[code]) {
+    res.innerHTML = '<div class="msg err">❌ Аккаунт не найден</div>';
+    return;
+  }
+  const acc = accounts[code];
+  currentUser = {
+    nick: acc.nick,
+    code,
+    coins: acc.coins || 0,
+    boosts: acc.boosts || {},
+    purchases: acc.purchases || {}
+  };
+  updateUserLabel();
+  res.innerHTML = '<div class="msg ok">✅ Вход выполнен!</div>';
+  setTimeout(() => showScreen('menu'), 600);
+}
+
+/* ============================================================
+   УДАЛЕНИЕ
+   ============================================================ */
+function showDeleteAccount() {
+  document.getElementById('delete-code').value = '';
+  document.getElementById('delete-result').innerHTML = '';
+  showScreen('delete');
+}
+
+function deleteAccount() {
+  const code = document.getElementById('delete-code').value.trim().toUpperCase();
+  const res = document.getElementById('delete-result');
+  const accounts = getAccounts();
+  if (!accounts[code]) {
+    res.innerHTML = '<div class="msg err">❌ Аккаунт не найден</div>';
+    return;
+  }
+  delete accounts[code];
+  saveAccounts(accounts);
+  usedCodes.delete(code);
+  localStorage.setItem(CODES_USED_KEY, JSON.stringify([...usedCodes]));
+  res.innerHTML = '<div class="msg ok">🗑️ Аккаунт удалён. Код освобождён.</div>';
+  if (currentUser && currentUser.code === code) {
+    currentUser = null;
+    updateUserLabel();
+  }
+}
+
+/* ============================================================
+   ИГРА 1: УГАДАЙ ЧИСЛО
+   ============================================================ */
+let secretNumber = Math.floor(Math.random() * 100) + 1;
+let guessAttempts = 0;
+
+function newNumberGame() {
+  secretNumber = Math.floor(Math.random() * 100) + 1;
+  guessAttempts = 0;
+  document.getElementById('guess-input').value = '';
+  document.getElementById('guess-result').innerHTML = '';
+}
+
+function checkGuess() {
+  const val = parseInt(document.getElementById('guess-input').value);
+  const res = document.getElementById('guess-result');
+  if (isNaN(val) || val < 1 || val > 100) {
+    res.innerHTML = '<div class="msg err">Введи число от 1 до 100</div>';
+    return;
+  }
+  guessAttempts++;
+
+  // Если куплена подсказка — используем
+  let hint = '';
+  if (currentUser && currentUser.purchases && currentUser.purchases.numberHint) {
+    const diff = Math.abs(val - secretNumber);
+    if (diff <= 5) hint = ' 🔥 Очень близко!';
+    else if (diff <= 15) hint = ' 🌡️ Тепло';
+    else if (diff <= 30) hint = ' ❄️ Холодно';
+    else hint = ' 🧊 Очень холодно';
+    currentUser.purchases.numberHint = false;
+    saveCurrentAccount();
+  }
+
+  if (val === secretNumber) {
+    const reward = Math.max(1, 11 - guessAttempts);
+    addCoins(reward);
+    res.innerHTML = `<div class="msg ok">🎉 Угадал! Число: ${secretNumber}. Попыток: ${guessAttempts}. Награда: 🪙 ${reward}</div>`;
+    setTimeout(newNumberGame, 2500);
+  } else if (val < secretNumber) {
+    res.innerHTML = `<div class="msg info">📈 Больше!${hint} (попыток: ${guessAttempts})</div>`;
+  } else {
+    res.innerHTML = `<div class="msg info">📉 Меньше!${hint} (попыток: ${guessAttempts})</div>`;
+  }
+}
+
+/* ============================================================
+   ИГРА 2: ЗАГАДКИ
+   ============================================================ */
+const RIDDLES_FIXED = [
+  { q: "Не лает, не кусает, а в дом не пускает.", a: "замок" },
+  { q: "Зимой и летом одним цветом.", a: "ёлка" },
+  { q: "Висит груша — нельзя скушать.", a: "лампа" },
+  { q: "Сто одёжек — и все без застёжек.", a: "капуста" },
+  { q: "Без окон, без дверей — полна горница людей.", a: "огурец" },
+  { q: "Красная девица сидит в темнице, а коса на улице.", a: "морковь" },
+  { q: "Сидит дед во сто шуб одет; кто его раздевает, тот слёзы проливает.", a: "лук" },
+  { q: "Без рук, без ног, а ворота отворяет.", a: "ветер" },
+  { q: "Без рук, без топорёнка построена избёнка.", a: "гнездо" },
+  { q: "Не портной, а всю жизнь с иголками ходит.", a: "ёж" },
+  { q: "Под соснами, под ёлками лежит мешок с иголками.", a: "ёж" },
+  { q: "Кто зимой холодной ходит злой, голодный?", a: "волк" },
+  { q: "Хвост пушистый, мех золотистый, в лесу живёт, в деревне кур крадёт.", a: "лиса" },
+  { q: "Зимой спит, летом ульи ворошит.", a: "медведь" },
+  { q: "Кто в лесу без топоров строит избу без углов?", a: "муравей" },
+  { q: "Летом гуляет, зимой отдыхает.", a: "медведь" },
+  { q: "Стоит копна посреди двора: спереди вилы, сзади метла.", a: "корова" },
+  { q: "С бородой, а не старик; с рогами, а не бык; доит, а не корова.", a: "коза" },
+  { q: "Не земледелец, не кузнец, не плотник, а первый на селе работник.", a: "лошадь" },
+  { q: "С хозяином дружит, дом сторожит, живёт под крылечком, хвост колечком.", a: "собака" },
+  { q: "Мягкие лапки, а в лапках — цап-царапки.", a: "кошка" },
+  { q: "Не дерево, а суковато.", a: "олень" },
+  { q: "На потолке, в уголке висит сито, не руками свито.", a: "паутина" },
+  { q: "Кто над нами вверх ногами?", a: "муха" },
+  { q: "Летит — жужжит, сядет — молчит.", a: "муха" },
+  { q: "Домовитая хозяйка пролетает над лужайкой, похлопочет над цветком — он поделится медком.", a: "пчела" },
+  { q: "Не зверь, не птица, а нос как спица.", a: "комар" },
+  { q: "Сам алый, сахарный, кафтан зелёный, бархатный.", a: "арбуз" },
+  { q: "Золотое решето чёрных домиков полно.", a: "подсолнух" },
+  { q: "Что в хлебе родится, а есть не годится?", a: "василёк" },
+  { q: "На привале нам помог: суп варил, картошку пёк.", a: "костёр" },
+  { q: "Кто моет себя, но не водой?", a: "кошка" },
+  { q: "Два конца, два кольца, посредине гвоздик.", a: "ножницы" },
+  { q: "Всегда шагаем мы вдвоём, похожие, как братья. Мы за обедом под столом, а ночью под кроватью.", a: "тапочки" },
+  { q: "Не часы, а тикает.", a: "сердце" },
+  { q: "Что можно увидеть с закрытыми глазами?", a: "сон" },
+  { q: "За чем в стакан не наливается вода?", a: "за край" },
+  { q: "Что стоит посередине земли?", a: "буква м" },
+  { q: "Что бросают в кастрюлю перед тем, как в неё что-то положить?", a: "взгляд" },
+  { q: "Сколько яиц можно съесть натощак?", a: "одно" },
+  { q: "Что принадлежит тебе, но другие пользуются этим чаще?", a: "имя" },
+  { q: "Чем больше отдаёшь, тем больше становится.", a: "знания" },
+  { q: "Растёт она вниз головою, не летом растёт, а зимою.", a: "сосулька" },
+  { q: "Прозрачен как стекло, а не вставишь в окно.", a: "лёд" },
+  { q: "Бел, да не сахар, ног нет, а идёт.", a: "снег" },
+  { q: "Скатерть бела весь свет одела.", a: "снег" },
+  { q: "Без рук, без ног, а рисовать умеет.", a: "мороз" },
+  { q: "Не снег и не лёд, а серебром деревья уберёт.", a: "иней" },
+  { q: "Гуляет в поле, да не конь; летает на воле, да не птица.", a: "вьюга" },
+  { q: "Крупно, дробно зачастил и всю землю напоил.", a: "дождь" },
+  { q: "На дворе переполох: с неба сыплется горох.", a: "град" },
+  { q: "Красное коромысло через реку повисло.", a: "радуга" },
+  { q: "Летит орлица по синему небу, крылья распластала, солнышко застлала.", a: "туча" },
+  { q: "Без огня горит, без крыл летит.", a: "солнце" },
+  { q: "Взойдёт Егор — взойдёт и день; зайдёт Егор — зайдёт и день.", a: "солнце" },
+  { q: "Над бабушкиной избушкой висит хлеба краюшка.", a: "месяц" },
+  { q: "Поле не меряно, овцы не считаны, пастух рогат.", a: "небо" },
+  { q: "Голубой шатёр весь мир накрыл.", a: "небо" },
+  { q: "Не вода, не суша — на лодке не уплывёшь и ногами не пройдёшь.", a: "болото" },
+  { q: "Все обходят это место: здесь земля как будто тесто.", a: "болото" },
+  { q: "Течёт, течёт — не вытечет; бежит, бежит — не выбежит.", a: "река" },
+  { q: "Не конь, а бежит; не лес, а шумит.", a: "река" },
+  { q: "Посреди поля лежит зеркало, стекло голубое, рама зелёная.", a: "пруд" },
+  { q: "Кто на себе свой дом носит?", a: "черепаха" },
+  { q: "Живёт спокойно, не спешит, на всякий случай носит щит.", a: "черепаха" },
+  { q: "Зубы есть, а рта нет.", a: "пила" },
+  { q: "В брюхе — баня, в носу — решето, на голове — пупок, всего одна рука, и та на спине.", a: "чайник" },
+  { q: "В лесу родилась, в воде живёт.", a: "лодка" },
+  { q: "Сама не ест, а всех кормит.", a: "ложка" },
+  { q: "Кланяется, кланяется, придёт домой — растянется.", a: "топор" },
+  { q: "Гибко, длинно, вьётся, в кольцо свернётся.", a: "верёвка" },
+  { q: "Днём обручем, ночью змеёй.", a: "пояс" },
+  { q: "Сижу верхом, не знаю на ком; знакомого встречу — соскочу, привечу.", a: "шапка" },
+  { q: "Два братца не могут расстаться: утром — по дорожке, ночью — по постельке.", a: "сапоги" },
+  { q: "По дороге я шёл, две дороги нашёл, по обеим пошёл.", a: "брюки" },
+  { q: "Входишь в одну дверь, а выходишь из трёх, думаешь, что вышел, а на самом деле вошёл.", a: "рубашка" },
+  { q: "Что за звёздочка такая на пальто и на платке?", a: "снежинка" },
+  { q: "В круглом окне днём стекло, а вечером — зажжённый свет.", a: "окно" },
+  { q: "Не куст, а с листочками, не рубашка, а сшита.", a: "книга" },
+  { q: "Стоит дом, кто в него войдёт, тот ум приобретёт.", a: "школа" },
+  { q: "Между двумя светилами сидит один.", a: "нос" },
+  { q: "Кто говорит на всех языках?", a: "эхо" },
+  { q: "У кого за носом пятка?", a: "обувь" },
+  { q: "Меня бьют, колотят, ворочают, режут — я всё терплю, всем добром плачу.", a: "земля" },
+  { q: "И языка нет, а правду скажет.", a: "зеркало" },
+  { q: "Что возвратить нельзя?", a: "время" },
+  { q: "У кого усы длиннее ног?", a: "таракан" },
+  { q: "Что будет делать ворона, прожив три года?", a: "четвёртый" },
+  { q: "Что можно приготовить, но нельзя съесть?", a: "уроки" },
+  { q: "Что все люди на земле делают одновременно?", a: "стареют" },
+  { q: "Что может путешествовать по свету, оставаясь в одном и том же углу?", a: "марка" },
+  { q: "Что имеет голову, но не имеет мозгов?", a: "сыр" },
+  { q: "Что имеет глаза, но не видит?", a: "игла" },
+  { q: "Что имеет ноги, но не ходит?", a: "стол" },
+  { q: "Что имеет крылья, но не летает?", a: "мельница" },
+  { q: "Что имеет горло, но не может петь?", a: "бутылка" },
+  { q: "Что имеет зубы, но не кусает?", a: "гребень" }
+];
+
+let riddleOrder = [];
+let riddleIndex = 0;
+
+function initRiddles() {
+  riddleOrder = RIDDLES_FIXED.map((_, i) => i);
+  for (let i = riddleOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [riddleOrder[i], riddleOrder[j]] = [riddleOrder[j], riddleOrder[i]];
+  }
+  riddleIndex = 0;
+}
+
+function startRiddles() {
+  initRiddles();
+  showScreen('game-riddles');
+  renderRiddle();
+}
+
+function renderRiddle() {
+  const r = RIDDLES_FIXED[riddleOrder[riddleIndex]];
+  document.getElementById('riddle-text').textContent = r.q;
+  document.getElementById('riddle-progress').textContent =
+    `Загадка ${riddleIndex + 1} из ${RIDDLES_FIXED.length}`;
+  document.getElementById('riddle-answer').value = '';
+  document.getElementById('riddle-result').innerHTML = '';
+}
+
+function checkRiddle() {
+  const answer = document.getElementById('riddle-answer').value.trim().toLowerCase();
+  const r = RIDDLES_FIXED[riddleOrder[riddleIndex]];
+  const res = document.getElementById('riddle-result');
+  const correct = r.a.toLowerCase().replace('ё','е');
+  const user = answer.replace('ё','е');
+
+  if (user && (user === correct || (correct.includes(user) && user.length >= 2))) {
+    addCoins(2);
+    let bonusMsg = '';
+    if ((riddleIndex + 1) % 10 === 0) {
+      addCoins(10);
+      bonusMsg = ' + 🪙 10 бонус!';
+    }
+    res.innerHTML = `<div class="msg ok">✅ Правильно! +2 🪙${bonusMsg}</div>`;
+    riddleIndex++;
+    if (riddleIndex >= RIDDLES_FIXED.length) {
+      addCoins(50);
+      res.innerHTML = '<div class="msg ok">🎉 Все 100 загадок пройдены! +🪙 50. Начинаем заново.</div>';
+      setTimeout(() => { initRiddles(); renderRiddle(); }, 2500);
+    } else {
+      setTimeout(renderRiddle, 900);
+    }
+  } else {
+    res.innerHTML = `<div class="msg err">❌ Неправильно. Ответ: <b>${r.a}</b></div>`;
+    riddleIndex++;
+    if (riddleIndex >= RIDDLES_FIXED.length) {
+      setTimeout(() => { initRiddles(); renderRiddle(); }, 2000);
+    } else {
+      setTimeout(renderRiddle, 2000);
+    }
+  }
+}
+
+/* ============================================================
+   ИГРА 3: КЛИКЕР
+   ============================================================ */
+let clickerScore = 0;
+
+function loadClicker() {
+  if (currentUser) {
+    clickerScore = parseInt(localStorage.getItem('clicker_' + currentUser.code) || '0');
+  }
+  updateClickerUI();
+}
+
+function saveClicker() {
+  if (currentUser) {
+    localStorage.setItem('clicker_' + currentUser.code, clickerScore);
+  }
+}
+
+function updateClickerUI() {
+  document.getElementById('clicker-score').textContent = clickerScore;
+}
+
+function resetClicker() {
+  clickerScore = 0;
+  saveClicker();
+  updateClickerUI();
+}
+
+document.getElementById('clicker-btn').addEventListener('click', () => {
+  let add = 1;
+  if (currentUser && currentUser.boosts && currentUser.boosts.doubleClickerUntil && Date.now() < currentUser.boosts.doubleClickerUntil) {
+    add = 2;
+  }
+  clickerScore += add;
+  if (Math.floor(clickerScore / 10) > Math.floor((clickerScore - add) / 10)) {
+    addCoins(1);
+  }
+  updateClickerUI();
+  saveClicker();
+});
+
+/* ============================================================
+   МАГАЗИН
+   ============================================================ */
+const SHOP_ITEMS = [
+  {
+    id: 'double_clicker',
+    name: '×2 к кликеру (60 сек)',
+    icon: '⚡',
+    price: 30,
+    desc: 'Удваивает клики на 1 минуту',
+    onBuy: () => {
+      currentUser.boosts = currentUser.boosts || {};
+      const now = Date.now();
+      const cur = currentUser.boosts.doubleClickerUntil || 0;
+      currentUser.boosts.doubleClickerUntil = Math.max(cur, now) + 60000;
+    }
+  },
+  {
+    id: 'instant_5',
+    name: 'Мгновенно +5 кликов',
+    icon: '👆',
+    price: 5,
+    desc: 'Сразу прибавляет 5 к кликеру',
+    onBuy: () => {
+      clickerScore += 5;
+      saveClicker();
+      updateClickerUI();
+    }
+  },
+  {
+    id: 'number_hint',
+    name: 'Подсказка в «Угадай число»',
+    icon: '🔍',
+    price: 15,
+    desc: 'Подсказывает «тепло/холодно» на 1 проверку',
+    onBuy: () => {
+      currentUser.purchases = currentUser.purchases || {};
+      currentUser.purchases.numberHint = true;
+    }
+  },
+  {
+    id: 'skip_riddle',
+    name: 'Пропуск загадки',
+    icon: '⏭️',
+    price: 20,
+    desc: 'Засчитывает текущую загадку',
+    onBuy: () => {
+      currentUser.purchases = currentUser.purchases || {};
+      currentUser.purchases.skipRiddle = true;
+    }
+  }
+];
+
+function showShop() {
+  renderShop();
+  showScreen('shop');
+}
+
+function renderShop() {
+  const grid = document.getElementById('shop-grid');
+  const shopResult = document.getElementById('shop-result');
+  if (shopResult) shopResult.innerHTML = '';
+  if (!currentUser) { grid.innerHTML = ''; return; }
+  let html = '';
+  SHOP_ITEMS.forEach((item) => {
+    const canAfford = (currentUser.coins || 0) >= item.price;
+    html += `
+      <div class="shop-item">
+        <div style="font-size:1.6em;">${item.icon}</div>
+        <div style="font-weight:600;margin:4px 0;">${item.name}</div>
+        <div style="font-size:0.8em;color:#aaa;">${item.desc}</div>
+        <div class="price">🪙 ${item.price}</div>
+        <button class="btn ${canAfford ? '' : 'gray'}" onclick="buyItem('${item.id}')" ${canAfford ? '' : 'disabled'}>Купить</button>
+      </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function buyItem(id) {
+  const item = SHOP_ITEMS.find(i => i.id === id);
+  const res = document.getElementById('shop-result');
+  if (!item) return;
+  if ((currentUser.coins || 0) < item.price) {
+    res.innerHTML = '<div class="msg err">Не хватает монеток</div>';
+    return;
+  }
+  currentUser.coins -= item.price;
+  item.onBuy();
+  saveCurrentAccount();
+  updateAllUI();
+  res.innerHTML = `<div class="msg ok">✅ Куплено: ${item.icon} ${item.name}</div>`;
+  renderShop();
+}
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  initCodePool();
+
+  const origShow = showScreen;
+  window.showScreen = function(name) {
+    origShow(name);
+    if (name === 'game-clicker') loadClicker();
+    if (name === 'shop') renderShop();
+    updateAllUI();
+  };
+
+  document.getElementById('create-nick').addEventListener('keydown', e => { if (e.key === 'Enter') createAccount(); });
+  document.getElementById('login-code').addEventListener('keydown', e => { if (e.key === 'Enter') loginAccount(); });
+  document.getElementById('delete-code').addEventListener('keydown', e => { if (e.key === 'Enter') deleteAccount(); });
+  document.getElementById('guess-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkGuess(); });
+  document.getElementById('riddle-answer').addEventListener('keydown', e => { if (e.key === 'Enter') checkRiddle(); });
+
+  showScreen('start');
+});
 </script>
 </body>
 </html>
